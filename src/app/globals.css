@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+}
+
+/* 高档餐厅：深炭底 + 香槟金点缀 + 象牙菜品卡 */
+:root {
+  --shell-bg: #070708;
+  --shell-panel: #0e0e11;
+  --frame-inner: #09090c;
+  --frame-border: rgba(201, 169, 98, 0.24);
+  --gold: #c9a962;
+  --gold-bright: #e4cf9a;
+  --gold-muted: rgba(201, 169, 98, 0.52);
+  --gold-glow: rgba(201, 169, 98, 0.12);
+  --text-on-dark: #ebe9e4;
+  --text-muted-dark: #8a8680;
+  --sidebar-bg: #0f0f14;
+  --sidebar-elevated: #16161e;
+  --sidebar-active: rgba(201, 169, 98, 0.1);
+  --sidebar-border: rgba(201, 169, 98, 0.16);
+  --sidebar-rail: rgba(201, 169, 98, 0.38);
+  --stage-main: #080809;
+  --stage-highlight: rgba(201, 169, 98, 0.14);
+  --header-bar: rgba(12, 12, 15, 0.88);
+  --rail-flat: #12121a;
+  --rail-flat-mid: #0d0d12;
+  --rail-edge: rgba(201, 169, 98, 0.14);
+  --rail-thumb-selected: #1c1c26;
+  --paper: #f7f5f0;
+  --paper-edge: rgba(201, 169, 98, 0.42);
+  --ink: #1c1917;
+  --accent: var(--gold);
+  --accent-soft: var(--gold-bright);
+  --cream-base: var(--shell-bg);
+  --cream-wash: var(--stage-main);
+  --cream-mid: var(--sidebar-active);
+  --cream-deep: var(--gold-glow);
+  --stage-bg: var(--shell-panel);
+  --stage-bg-deep: var(--frame-inner);
+  --stage-panel: var(--sidebar-elevated);
+}
+
+body {
+  @apply min-h-screen antialiased;
+  background-color: var(--shell-bg);
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% -30%, rgba(201, 169, 98, 0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 100% 50%, rgba(60, 48, 35, 0.35) 0%, transparent 45%),
+    linear-gradient(175deg, #0a0a0d 0%, var(--shell-bg) 40%, #050506 100%);
+  color: var(--text-on-dark);
+}
+
+/* 书页翻动：整页 180°，略慢更顺滑 */
+@keyframes book-flip-next {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes book-flip-prev {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(180deg);
+  }
+}
+
+.book-flip-next {
+  animation: book-flip-next 0.95s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  transform-origin: left center;
+}
+
+.book-flip-prev {
+  animation: book-flip-prev 0.95s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  transform-origin: right center;
+}
+
+.perspective-stage {
+  perspective: 2200px;
+  perspective-origin: 50% 42%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* 书页受光面（翻页时立体感） */
+.paper-sheen {
+  background-image:
+    linear-gradient(105deg, rgba(255, 255, 255, 0.14) 0%, transparent 42%, transparent 58%, rgba(0, 0, 0, 0.04) 100%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 0%, transparent 18%);
+}
+
+/* 书脊阴影（左缘为轴时） */
+.book-spine-shadow {
+  box-shadow:
+    inset -8px 0 24px rgba(0, 0, 0, 0.12),
+    inset 0 0 0 1px rgba(201, 169, 98, 0.08);
+}
+
+/* 主菜品卡外晕（谈单焦点） */
+.luxury-hero-glow {
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.35),
+    0 24px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(201, 169, 98, 0.2),
+    0 0 100px rgba(201, 169, 98, 0.07);
+}
+
+/* 菜名轨道两侧渐隐 */
+.name-rail-fade {
+  mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 169, 98, 0.22) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 98, 0.22);
+  border-radius: 999px;
+}
